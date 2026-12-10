@@ -2,7 +2,7 @@
 // (参考) https://developer.mozilla.org/ja/docs/Web/Progressive_web_apps/Offline_Service_workers
 'use strict';
 
-const cacheName = 'bgPositionEdtor-v20240105';
+const cacheName = 'bgPositionEdtor-v20260902';
 const ORIGIN = (location.hostname == 'localhost') ? '' : location.protocol + '//' + location.hostname;
 
 const contentToCache = [
@@ -16,8 +16,6 @@ const contentToCache = [
   ORIGIN + '/bgPositionEdtor/icon/android-chrome-512x512.png',
   ORIGIN + '/bgPositionEdtor/css/BG_position_editor.css',
   ORIGIN + '/css/FloatWindow4.css',
-  ORIGIN + '/js/jquery-3.7.1.min.js',
-  ORIGIN + '/js/clipboard.min.js',
   ORIGIN + '/js/html2canvas.min.js',
   ORIGIN + '/js/FloatWindow4.js',
   ORIGIN + '/js/BgUtil_class.js',
@@ -25,7 +23,9 @@ const contentToCache = [
   ORIGIN + '/js/BgHtmlBoard_class.js',
   ORIGIN + '/js/BgXgFontBoard_class.js',
   ORIGIN + '/js/BgTextBoard_class.js',
-  ORIGIN + '/bgPositionEdtor/js/BG_position_editor.js'
+  ORIGIN + '/js/BgSvgBoard_class.js',
+  ORIGIN + '/js/BgCanvasBoard_class.js',
+  ORIGIN + '/bgPositionEdtor/js/BgPositionEditor_class.js'
 ];
 
 self.addEventListener('install', (e) => {
