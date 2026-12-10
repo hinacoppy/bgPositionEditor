@@ -579,7 +579,7 @@ class BgPositionEditor {
     const work6 = work5.replace(/<circle/g, '  <circle');
     const work7 = work6.replace(/<polygon/g, '  <polygon');
     const work8 = work7.replace(/<ellipse/g, '  <ellipse');
-console.log(work8);
+//console.log(work8);
     return work8;
   }
 
@@ -740,7 +740,10 @@ console.log(work8);
       }
 
       document.getElementById("copied").textContent = "";
-      document.querySelectorAll('#showimg, #showxgfont, #showtxtboard, #showsvgboard, #showcanvasboard').forEach(el => this.hideEl(el));
+      ['showimg', 'showxgfont', 'showtxtboard', 'showsvgboard', 'showcanvasboard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) this.hideEl(el);
+      });
 
       const boardtype = this.get_boardtype();
       const boardstyle = this.get_boardstyle();
@@ -765,16 +768,13 @@ console.log(work8);
           this.showEl(document.getElementById('showimg'));
           break;
         case 'canvas':
-          const canvas = document.querySelector("#canvasboard");
-          const canvasboard = new CanvasBoard(xgid, boardstyle, this.rotation);
-          canvasboard.make_canvasboard(canvas);
+          const canvasboard = new BgCanvasBoard("#canvasboard", boardstyle, this.rotation);
+          canvasboard.showBoard2(xg);
           this.showEl(document.getElementById('showcanvasboard'));
           break;
         case 'svg':
-          const svg = document.querySelector("#svgboard");
-          svg.innerHTML = ''; //[Draw the Board]を押した際にSVGを新しく作り直す
-          const svgboard = new SvgBackgammonBoard(xgid, boardstyle, this.rotation);
-          svgboard.make_svgboard(svg);
+          const svgboard = new BgSvgBoard("#svgboard", boardstyle, this.rotation);
+          svgboard.showBoard2(xg);
           this.showEl(document.getElementById('showsvgboard'));
           break;
         default:
@@ -787,7 +787,7 @@ console.log(work8);
     document.getElementById('copy-xgfontboard').addEventListener('click', (e) => {
       const xgfontboard = document.getElementById('xgfontboard').textContent;
       navigator.clipboard.writeText(xgfontboard);
-      document.getElementById("copied").textContent = " Copied";
+      this.showCopiedMessage("copied");
       return;
     });
 
@@ -795,14 +795,14 @@ console.log(work8);
     document.getElementById('copy-txtboard').addEventListener('click', (e) => {
       const txtboard = document.getElementById('txtboard').textContent;
       navigator.clipboard.writeText(txtboard);
-      document.getElementById("copied").textContent = " Copied";
+      this.showCopiedMessage("copied");
     });
 
     //[Copy Image] ボタンがクリックされたとき
     document.getElementById('copy-image').addEventListener('click', (e) => {
       const imgData = document.getElementById("boardone");
       this.copyImageToClipboard(imgData);
-      document.getElementById("copied").textContent = " Copied";
+      this.showCopiedMessage("copied");
     });
 
     //[Copy SVG Board] ボタンがクリックされたとき
@@ -810,14 +810,14 @@ console.log(work8);
       const svg = document.querySelector("#svgboard");
       const formattedSvg = this.format_svg(svg);
       navigator.clipboard.writeText(formattedSvg);
-      document.getElementById("copied").textContent = " Copied";
+      this.showCopiedMessage("copied");
     });
 
     //[Copy Canvas Board] ボタンがクリックされたとき
     document.getElementById('copy-canvas-board').addEventListener('click', (e) => {
       const canvas = document.querySelector("#canvasboard");
       this.copyCanvasImageToClipboard(canvas);
-      document.getElementById("copied").textContent = " Copied";
+      this.showCopiedMessage("copied");
     });
 
     //[Analyse] ボタンがクリックされたとき
@@ -840,7 +840,7 @@ console.log(work8);
     document.getElementById('copy-gnu-analysis').addEventListener('click', (e) => {
       const result = document.getElementById("result").textContent;
       navigator.clipboard.writeText(result);
-      document.getElementById("copied-analy").textContent = " Copied";
+      this.showCopiedMessage("copied-analy");
     });
 
     //editorModeが変更されたとき
@@ -875,6 +875,12 @@ console.log(work8);
     document.getElementById('xgid').value = xgid;
     this.gamen_ni_hanei(xgid);
     this.durty_analysis = this.durty_drawboard = true;
+  }
+
+  showCopiedMessage(copiedid) {
+    const el = document.getElementById(copiedid);
+    el.textContent = " Copied";
+    setTimeout(() => { el.textContent = ""; }, 2000); //2秒後に消す
   }
 
 }
